@@ -116,10 +116,12 @@ const DAYS_OFF = [];
   const when = (date) => site.t('at', { day: dayName(date), time: hour(date, timezone.current) });
 
   const timeLeft = (date) => {
+    // Days are counted on the calendar, to agree with the day shown beside them.
+    const days = (Date.parse(isoDay(date, timezone.current)) - Date.parse(isoDay(Date.now(), timezone.current))) / DAY;
     const minutes = Math.max(1, Math.round((date - Date.now()) / MINUTE));
     const [value, unit] = minutes < 60 ? [minutes, 'minute']
       : minutes < 24 * 60 ? [Math.round(minutes / 60), 'hour']
-        : [Math.round(minutes / (24 * 60)), 'day'];
+        : [days, 'day'];
     return new Intl.RelativeTimeFormat(site.locale).format(value, unit);
   };
 
