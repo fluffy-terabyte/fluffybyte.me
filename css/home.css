@@ -119,6 +119,8 @@ nav ul { display: flex; justify-content: center; }
 .support { gap: .75rem; }
 .support a { gap: .5rem; min-height: 3rem; border: 2px solid var(--sky); }
 .support svg { flex: none; width: 1.75rem; height: 1.75rem; }
+.email { display: flex; align-items: center; justify-content: center; gap: .375rem; width: fit-content; min-height: 2.75rem; margin: .5rem auto 0; padding: 0 .5rem; font-weight: 700; }
+.email svg { width: 1.375rem; }
 
 .week { width: 30rem; max-width: calc(100% - 1.5rem); max-height: calc(100% - 1.5rem); margin: auto; border: 0; border-radius: var(--corner); background: var(--sky); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 .5rem 2rem rgba(35, 14, 42, .5); }
 .week::backdrop { background: rgba(35, 14, 42, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -142,10 +144,8 @@ nav ul { display: flex; justify-content: center; }
 .day.next { border-radius: .75rem; background: var(--soil); color: var(--cream); }
 .day.live b { color: var(--carrot); }
 
-footer { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.5rem; margin-top: 1.5rem; border-radius: 0 0 var(--corner) var(--corner); background: var(--sky); color: var(--ink); }
-footer a { display: flex; align-items: center; gap: .375rem; min-height: 3rem; padding: 0 .5rem; }
-.email { font-weight: 700; }
-.email svg { width: 1.375rem; }
+footer { margin-top: .5rem; border-radius: 0 0 var(--corner) var(--corner); background: var(--sky); color: var(--ink); }
+footer a { display: grid; place-items: center; min-height: 3rem; }
 :lang(en) > .love-es, :lang(es) > .love-en { display: none; }
 
 @media (hover: hover) {
@@ -153,7 +153,7 @@ footer a { display: flex; align-items: center; gap: .375rem; min-height: 3rem; p
   .quiet:hover { text-decoration: underline 3px; }
   .twitch:hover { background: var(--cream); }
   .open-week:hover svg { background: var(--deep); translate: .1875rem; }
-  .links a:hover { color: var(--carrot); }
+  .links a:hover, .email:hover { color: var(--carrot); }
   .support a:hover { background: var(--sky); color: var(--ink); }
 }
 .twitch:active, nav a:active, .email:active, .quiet:active, .close:active { scale: .97; }
@@ -161,7 +161,7 @@ footer a { display: flex; align-items: center; gap: .375rem; min-height: 3rem; p
 
 /* Short laptop windows. */
 @media (min-width: 40rem) and (max-height: 56.5rem) {
-  :root { --portrait: clamp(8.75rem, 100vh - 34.125rem, 15rem); }
+  :root { --portrait: clamp(8.75rem, 100vh - 35.875rem, 15rem); }
   header { padding-block: .75rem 1rem; }
   .wordmark { width: calc(68 * 4px); }
   .stream { padding-top: 1rem; }
@@ -173,17 +173,16 @@ footer a { display: flex; align-items: center; gap: .375rem; min-height: 3rem; p
   nav { margin-top: .875rem; }
   .twitch + nav { margin-top: 1.125rem; }
   .support a, footer a { min-height: 2.75rem; }
-  footer { margin-top: 1rem; }
+  .email, footer { margin-top: 0; }
 }
 @media (min-width: 40rem) and (max-height: 47.5rem) {
-  :root { --portrait: clamp(8.75rem, 100vh - 30.875rem, 15rem); }
+  :root { --portrait: clamp(8.75rem, 100vh - 32.5rem, 15rem); }
   .world { padding-block: .5rem; }
   header { padding-bottom: .625rem; }
   .tagline { margin-top: .5rem; }
   .stream { padding-top: .75rem; }
-  .links a { min-height: 3.125rem; }
-  .links svg { width: 3rem; height: 3rem; }
-  footer { margin-top: .75rem; }
+  .links a { min-height: 2.75rem; }
+  .links svg { width: 2.75rem; height: 2.75rem; }
   nav { margin-top: .5rem; }
   .twitch + nav { margin-top: .5rem; }
 }
@@ -202,8 +201,6 @@ footer a { display: flex; align-items: center; gap: .375rem; min-height: 3rem; p
   .next-stream:lang(es) div { min-height: 8.375rem; }
   #stream-detail { text-wrap: pretty; }
   .links svg { width: clamp(2.75rem, 13.5vw, 3.25rem); height: clamp(2.75rem, 13.5vw, 3.25rem); }
-  footer { column-gap: .25rem; }
-  .email { font-size: clamp(.875rem, 4vw, 1rem); }
   .support { gap: .5rem; }
   /* The longer label gets the wider button, so both keep the same air. */
   .support li { flex: 1 1 auto; }
