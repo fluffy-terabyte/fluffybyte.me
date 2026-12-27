@@ -87,7 +87,7 @@ h2 { font-size: 1.875rem; font-weight: 700; line-height: 1.2; }
 .stream { padding-top: 1.25rem; }
 .stream noscript a { text-decoration: underline; }
 /* A sheet of a calendar, held by two rings: the wait on its strip, then the day and the hour. */
-.next-stream { position: relative; display: grid; grid-template-columns: auto 1fr; color: var(--ink); text-align: left; }
+.next-stream { position: relative; display: grid; grid-template-columns: auto 1fr; border-radius: .75rem; color: var(--ink); text-align: left; box-shadow: 0 .25rem 0 var(--near-wire); }
 .next-stream::before, .next-stream::after { content: ""; position: absolute; top: -.375rem; width: .5rem; height: 1rem; border-radius: .25rem; background: var(--sky); box-shadow: 0 0 0 2px var(--soil); }
 .next-stream::before { left: 2.5rem; }
 .next-stream::after { right: 2.5rem; }
@@ -104,7 +104,7 @@ html:not(.js) .next-stream { display: none; }
 .next-stream.live .stream-label { background: var(--carrot); color: var(--ink); }
 
 .twitch, .support a { display: flex; align-items: center; justify-content: center; border-radius: .75rem; font-weight: 700; }
-.twitch { gap: .75rem; min-height: 4rem; margin-top: .75rem; background: var(--cream); color: var(--ink); font-size: 1.5rem; box-shadow: 0 .25rem 0 var(--near-wire); }
+.twitch { gap: .75rem; min-height: 4rem; margin-top: 1rem; background: var(--cream); color: var(--ink); font-size: 1.5rem; box-shadow: 0 .25rem 0 var(--near-wire); }
 .twitch svg { width: 2.375rem; }
 .twitch.live { background: var(--carrot); box-shadow: 0 .25rem 0 var(--carrot-edge); }
 /* The whole sheet opens the week. The arrow sits below the strip, centred on the day. */
