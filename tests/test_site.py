@@ -41,12 +41,16 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual(len(page.all("h1")), 1)
                 self.assertTrue(all("alt" in image for image in page.all("img")))
 
-    def test_structured_data_matches_canonical_url(self):
+    def test_structured_data_matches_the_page(self):
         page = Page("index.html")
         block = re.search(r'<script type="application/ld\+json">(.*?)</script>', page.source, re.S)
+        nodes = {node["@type"]: node for node in json.loads(block.group(1))["@graph"]}
         canonical = next(link["href"] for link in page.all("link") if link.get("rel") == "canonical")
-        self.assertEqual(json.loads(block.group(1))["url"], canonical)
+        site_name = next(m["content"] for m in page.all("meta") if m.get("property") == "og:site_name")
         self.assertEqual(canonical, f"{SITE}/")
+        self.assertEqual(nodes["WebSite"]["url"], canonical)
+        self.assertEqual(nodes["ProfilePage"]["url"], canonical)
+        self.assertEqual(nodes["WebSite"]["name"], site_name)
 
     def test_search_and_share_metadata_agree(self):
         page = Page("index.html")

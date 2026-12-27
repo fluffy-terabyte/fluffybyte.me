@@ -33,38 +33,56 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "url": "https://fluffybyte.me/",
-  "name": "fluffy_byte: VTuber y conejita electrónica",
-  "inLanguage": ["es", "en"],
-  "mainEntity": {
-    "@type": "Person",
-    "@id": "https://fluffybyte.me/#fluffy_byte",
-    "name": "fluffy_byte",
-    "alternateName": [
-      "Fluffy Byte",
-      "fluffybyte"
-    ],
-    "description": "Soy fluffy_byte, VTuber y conejita electrónica. Mira a qué hora empiezan mis directos donde vives y encuentra todas mis redes.",
-    "url": "https://fluffybyte.me/",
-    "image": "https://fluffybyte.me/img/share-card.png",
-    "sameAs": [
-      "https://www.twitch.tv/fluffy_byte",
-      "https://ko-fi.com/fluffy_byte",
-      "https://x.com/fluffy_byte",
-      "https://www.instagram.com/fluffy_byte/",
-      "https://www.tiktok.com/@fluffy_byte",
-      "https://www.youtube.com/@fluffy_oficial",
-      "https://throne.com/fluffy_byte"
-    ],
-    "jobTitle": "VTuber",
-    "knowsAbout": [
-      "VTuber",
-      "Twitch",
-      "Videojuegos indie",
-      "Juegos de terror"
-    ]
-  }
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://fluffybyte.me/#website",
+      "url": "https://fluffybyte.me/",
+      "name": "fluffy_byte",
+      "alternateName": [
+        "Fluffy Byte",
+        "fluffybyte",
+        "fluffybyte.me"
+      ],
+      "inLanguage": ["es", "en"],
+      "publisher": { "@id": "https://fluffybyte.me/#fluffy_byte" }
+    },
+    {
+      "@type": "ProfilePage",
+      "isPartOf": { "@id": "https://fluffybyte.me/#website" },
+      "url": "https://fluffybyte.me/",
+      "name": "fluffy_byte: VTuber y conejita electrónica",
+      "inLanguage": ["es", "en"],
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://fluffybyte.me/#fluffy_byte",
+        "name": "fluffy_byte",
+        "alternateName": [
+          "Fluffy Byte",
+          "fluffybyte"
+        ],
+        "description": "Soy fluffy_byte, VTuber y conejita electrónica. Mira a qué hora empiezan mis directos donde vives y encuentra todas mis redes.",
+        "url": "https://fluffybyte.me/",
+        "image": "https://fluffybyte.me/img/share-card.png",
+        "sameAs": [
+          "https://www.twitch.tv/fluffy_byte",
+          "https://ko-fi.com/fluffy_byte",
+          "https://x.com/fluffy_byte",
+          "https://www.instagram.com/fluffy_byte/",
+          "https://www.tiktok.com/@fluffy_byte",
+          "https://www.youtube.com/@fluffy_oficial",
+          "https://throne.com/fluffy_byte"
+        ],
+        "jobTitle": "VTuber",
+        "knowsAbout": [
+          "VTuber",
+          "Twitch",
+          "Videojuegos indie",
+          "Juegos de terror"
+        ]
+      }
+    }
+  ]
 }
 </script>
 </head>
