@@ -26,6 +26,7 @@
   --cream: #fcf2ff;
   --dust: #dcc0e7;
   --carrot: #ffa063;
+  --carrot-edge: #c96a35;
   /* One pixel of the town behind the card. */
   --px: 3px;
   --gutter: 1.5rem;
@@ -102,14 +103,14 @@ html:not(.js) .next-stream { display: none; }
 .next-stream.live .stream-label { background: var(--carrot); color: var(--ink); }
 
 .twitch, .support a { display: flex; align-items: center; justify-content: center; border-radius: .75rem; font-weight: 700; }
-.twitch { gap: .75rem; min-height: 3.5rem; margin-top: .5rem; background: var(--sky); color: var(--ink); font-size: 1.25rem; }
-.twitch svg { width: 2rem; }
-.twitch.live { background: var(--carrot); }
+.twitch { gap: .75rem; min-height: 4rem; margin-top: .75rem; background: var(--cream); color: var(--ink); font-size: 1.5rem; box-shadow: 0 .25rem 0 var(--near-wire); }
+.twitch svg { width: 2.375rem; }
+.twitch.live { background: var(--carrot); box-shadow: 0 .25rem 0 var(--carrot-edge); }
 /* The whole sheet opens the week. The arrow sits below the strip, centred on the day. */
 .open-week { position: absolute; inset: 0; display: grid; align-content: center; justify-content: end; justify-items: center; gap: .125rem; padding: 2.25rem 1rem 0 0; border-radius: .75rem; color: var(--ink); font-size: .9375rem; font-weight: 700; line-height: 1.25; }
 .open-week svg { width: 2.5rem; height: 2.5rem; padding: .5rem; border-radius: 50%; background: var(--turned); fill: none; stroke: var(--cream); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: translate .2s cubic-bezier(.2, .8, .2, 1); }
 /* Close inside a group, open between groups. */
-nav { margin-top: 1.25rem; }
+nav { margin-top: 1.5rem; }
 .twitch + nav { margin-top: 1.625rem; }
 nav ul { display: flex; justify-content: center; }
 .links li, .support li { flex: 1; }
@@ -117,9 +118,9 @@ nav ul { display: flex; justify-content: center; }
 .links a { position: relative; display: grid; place-items: center; min-height: 3.75rem; }
 .links svg { width: 3.5rem; height: 3.5rem; }
 .support { gap: .75rem; }
-.support a { gap: .5rem; min-height: 3rem; border: 2px solid var(--sky); }
+.support a { gap: .5rem; min-height: 3rem; background: var(--turned); }
 .support svg { flex: none; width: 1.75rem; height: 1.75rem; }
-.email { display: flex; align-items: center; justify-content: center; gap: .375rem; width: fit-content; min-height: 2.75rem; margin: .5rem auto 0; padding: 0 .5rem; font-weight: 700; }
+.email { display: flex; align-items: center; justify-content: center; gap: .375rem; width: fit-content; min-height: 2.75rem; margin: .75rem auto 0; padding: 0 .5rem; font-weight: 700; }
 .email svg { width: 1.375rem; }
 
 .week { width: 30rem; max-width: calc(100% - 1.5rem); max-height: calc(100% - 1.5rem); margin: auto; border: 0; border-radius: var(--corner); background: var(--sky); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 .5rem 2rem rgba(35, 14, 42, .5); }
@@ -144,14 +145,14 @@ nav ul { display: flex; justify-content: center; }
 .day.next { border-radius: .75rem; background: var(--soil); color: var(--cream); }
 .day.live b { color: var(--carrot); }
 
-footer { margin-top: .5rem; border-radius: 0 0 var(--corner) var(--corner); background: var(--sky); color: var(--ink); }
+footer { margin-top: .75rem; border-radius: 0 0 var(--corner) var(--corner); background: var(--sky); color: var(--ink); }
 footer a { display: grid; place-items: center; min-height: 3rem; }
 :lang(en) > .love-es, :lang(es) > .love-en { display: none; }
 
 @media (hover: hover) {
   footer a:hover { color: var(--turned); }
   .quiet:hover { text-decoration: underline 3px; }
-  .twitch:hover { background: var(--cream); }
+  .twitch:not(.live):hover { background: var(--near-3); }
   .open-week:hover svg { background: var(--deep); translate: .1875rem; }
   .links a:hover, .email:hover { color: var(--carrot); }
   .support a:hover { background: var(--sky); color: var(--ink); }
@@ -161,7 +162,8 @@ footer a { display: grid; place-items: center; min-height: 3rem; }
 
 /* Short laptop windows. */
 @media (min-width: 40rem) and (max-height: 56.5rem) {
-  :root { --portrait: clamp(8.75rem, 100vh - 35.875rem, 15rem); }
+  :root { --portrait: clamp(8.75rem, 100vh - 37.125rem, 15rem); }
+  .world { padding-block: .5rem; }
   header { padding-block: .75rem 1rem; }
   .wordmark { width: calc(68 * 4px); }
   .stream { padding-top: 1rem; }
@@ -169,22 +171,21 @@ footer a { display: grid; place-items: center; min-height: 3rem; }
   .next-stream:lang(es) div { min-height: 5.8125rem; }
   .open-week { padding-top: 2rem; }
   .next-stream div, .leaf { padding-block: .5rem; }
-  .twitch { min-height: 3rem; }
-  nav { margin-top: .875rem; }
-  .twitch + nav { margin-top: 1.125rem; }
+  .twitch { min-height: 3.5rem; }
+  nav { margin-top: 1rem; }
+  .twitch + nav { margin-top: 1.25rem; }
   .support a, footer a { min-height: 2.75rem; }
-  .email, footer { margin-top: 0; }
+  .email, footer { margin-top: .375rem; }
 }
 @media (min-width: 40rem) and (max-height: 47.5rem) {
-  :root { --portrait: clamp(8.75rem, 100vh - 32.5rem, 15rem); }
-  .world { padding-block: .5rem; }
+  :root { --portrait: clamp(7.25rem, 100vh - 34rem, 15rem); }
   header { padding-bottom: .625rem; }
   .tagline { margin-top: .5rem; }
-  .stream { padding-top: .75rem; }
+  .twitch { min-height: 3rem; }
   .links a { min-height: 2.75rem; }
   .links svg { width: 2.75rem; height: 2.75rem; }
-  nav { margin-top: .5rem; }
-  .twitch + nav { margin-top: .5rem; }
+  nav, .twitch + nav { margin-top: .75rem; }
+  .email, footer { margin-top: .25rem; }
 }
 @media (max-width: 40rem) {
   :root { --px: 2px; --gutter: 1rem; --portrait: clamp(8.75rem, 100vh - 30rem, 11.5rem); }
@@ -198,9 +199,9 @@ footer a { display: grid; place-items: center; min-height: 3rem; }
   .next-stream div { padding: .625rem 5rem .625rem .75rem; }
   .open-week { padding-right: .75rem; font-size: .875rem; }
   h2 { font-size: clamp(1.375rem, 7vw, 1.75rem); }
-  .next-stream:lang(es) div { min-height: 8.375rem; }
-  #stream-detail { text-wrap: pretty; }
-  .links svg { width: clamp(2.75rem, 13.5vw, 3.25rem); height: clamp(2.75rem, 13.5vw, 3.25rem); }
+  /* Two lines here; the schedule shows the whole title. */
+  #stream-detail { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-wrap: wrap; }
+  .links svg { width: clamp(2.5rem, 12.25vw, 3rem); height: clamp(2.5rem, 12.25vw, 3rem); }
   .support { gap: .5rem; }
   /* The longer label gets the wider button, so both keep the same air. */
   .support li { flex: 1 1 auto; }
