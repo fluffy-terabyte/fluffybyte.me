@@ -6,7 +6,8 @@ const site = (() => {
   const strings = {
     es: {
       title: document.title,
-      switchTo: 'English',
+      switchTo: 'ENG',
+      switchToName: 'English',
       today: 'Hoy',
       tomorrow: 'Mañana',
       dayOff: 'Sin directo',
@@ -26,7 +27,8 @@ const site = (() => {
     },
     en: {
       title: 'fluffy_byte: VTuber and electronic bunny',
-      switchTo: 'Español',
+      switchTo: 'ESP',
+      switchToName: 'Español',
       today: 'Today',
       tomorrow: 'Tomorrow',
       dayOff: 'No stream',
@@ -95,6 +97,7 @@ const site = (() => {
     for (const element of labelled) element.setAttribute('aria-label', api.t(element.dataset.i18nLabel));
     avatar.alt = api.t('avatar');
     toggle.textContent = api.t('switchTo');
+    toggle.setAttribute('aria-label', api.t('switchToName'));
     toggle.lang = language === 'es' ? 'en' : 'es';
     toggle.hidden = false;
   };
